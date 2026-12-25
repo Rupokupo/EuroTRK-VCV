@@ -1,0 +1,87 @@
+================================================================================
+EUROTRK v2.5.0 "THE FAT LADY" — KOMPLETT ANVANDAR- & STUDIOMANUAL (SVENSKA)
+16-Spars Eurorack & MIDI Tracker (51/51 Funktioner | .TRK3 RLE-komprimering)
+================================================================================
+
+1. VAD FAR DU I PAKETET? (5 PLATTFORMAR, 100% FILKOMPATIBLA)
+EuroTRK forvandlar din studio och din M-VAVE FM-1 till en komplett 16-spars
+tracker med 16 patterns (2 048 steg) och 4-bytes RLE-komprimering (.TRK3):
+- EuroTRK-2.5.0-win-x64.vcvplugin : VCV Rack 2-modul (73 HP, 48 Mono + Poly CV)
+- EuroTRK-2.5.0-lin-x64.vcvplugin : VCV Rack 2-modul for Linux x64
+- EuroTRK-PC-v2.5.0.exe           : Fristaende Windows PC-tracker (0 beroenden)
+- EuroTRK-Linux-v2.5.0            : Native Linux X11/ALSA-tracker (+ Pi ARM)
+- EuroTRK-FM1-v2.5.0.bin          : Custom standalone firmware for M-VAVE FM-1
+
+EUROTRK:S TVÅ UNIKA UPPFINNINGAR:
+A) 14-bitars CVMOD (16 384 steg): Skickar 14-bitars Pitch Bend (och 0-10V /
+   +/-5V CV i VCV) per steg, LFO eller AD-envelope. Gor att en enkel pitch-only
+   MIDI-to-CV (t.ex. Behringer CM1A) fungerar som en mjuk CV-modulator!
+B) Marinelli Rhythm Split: Lat ett spar spela melodin (NOTE) och ett annat
+   spar styra filter/VCA-rytmen (CVMOD + RHYTHM / PTCH FLW) i polyrytm.
+
+2. VIKTIGT: USB MIDI HOST & HARDVARUINKOPPLING (LAS DETTA FORST!)
+Bade M-VAVE FM-1 och de flesta USB MIDI-to-CV-moduler (t.ex. Behringer CM1A)
+ar rena USB-enheter (USB Devices). Tva USB Devices kan INTE prata direkt med
+varandra med en vanlig passiv USB-kabel! Du har tre enkla satt att koppla:
+1. VIA DATOR (PC / Linux / VCV Rack 2): Datorn ar automatiskt USB MIDI Host.
+   Koppla FM-1 och CM1A till datorn och valj MIDI-port i appen/VCV.
+2. FRISTAENDE MED USB MIDI HOST-BOX: Koppla FM-1 + CM1A via en fristaende
+   USB MIDI Host (t.ex. CME H4MIDI WC / U6MIDI Pro, Kenton MIDI USB Host,
+   DoreMIDI eller en Raspberry Pi som kor EuroTRK).
+3. KLASSISK TRS / 5-POLIG DIN MIDI: Anvand FM-1:ans MIDI-utgang direkt till
+   syntar/moduler med TRS/DIN MIDI-ingang (kraver ingen USB Host).
+
+3. 60-SEKUNDERS SNABBSTART & KANALMAPPNING (T01-T16)
+- VCV Rack 2: Koppla [T01 V/O] -> VCO, [T01 GT] -> ADSR/VCA, [T01 MOD] -> VCF.
+  Tryck [PLAY] (eller valj extern MIDI Out i hogerklicksmenyn).
+- PC & Linux: Tryck Alt+F1 (MIDI Out), Ctrl+P (Preset) och Space (Play).
+- Mappning: Spar T01..T16 = MIDI Kanal 1..16 = VCV Mono T01..T16 & Poly 1..16.
+  I CVMOD-lage: CCMOD 0..3 + Accent -> 14-bit Pitch Bend (0..16383) & -5..+5V.
+
+4. VISUELL PANELKARTA (VCV 73 HP & M-VAVE FM-1)
+VCV 73 HP: [LCD 16-SPAR] | [4 RAMAR: SYSTEM/ENGINE/STEP/EFFECTS] | [SYNC/IO] | [48 MONO OUTS] | [CV MOD]
+FM-1 HW  : [K1: Track/Note] [K2: Step/Prob] [K3: Param/Len] [K4: BPM/Value] | [PLAY] [STOP] [REC]
+
+5. FUNKTIONSUPPSLAGSVERK (ALLA 51/51 FUNKTIONER)
+DEL A - SYSTEM, SANG & LIVE-KONTROLL (#01-#14):
+#01 PLAY / #02 STOP (2x=Panic) : Start/Stop. VCV: [PLAY]/[STOP] | PC: Space/Esc | FM1: Play/Stop.
+#03 REC (Step Record)         : Steg-inspelning. VCV: [REC] | PC: Alt+F11 | FM1: Rec.
+#04 PAT (P01-P16)             : Valj pattern (2048 steg). VCV: [PAT] | PC: Tab | FM1: Shift+K1.
+#05 SLOT A/B                  : Byt RAM-slot. VCV: [SLOT A/B] | PC: Ctrl+Tab | FM1: Slot A.
+#06 BPM (40-240)              : Tempo. VCV: [BPM]-ratt | PC: +/- | FM1: K4.
+#07 ORDER & FT2 Block Length  : Sangordning + steglängd/pos. VCV: [ORDER] | PC: Alt+F7 | FM1: Menu.
+#08 BANK (B01-B16)            : 16 sangbanker. VCV: [BANK] | PC: Alt+F2..F6 | FM1: Flash Bank.
+#09 PRESET / #10 CLEAR / #11 UNDO: Demo-latar / Rensa / Angra. VCV: Knappar | PC: Ctrl+P/Del/Z.
+#12 PANIC / #13 QUEUE P / #14 SNAP+RELOAD: Live-skydd, taktsynkat byte & snapshot. VCV: [PANIC]/[QUEUE P]/[SNAP]/[RELOAD] | PC: Esc/Alt+Q/Alt+Bksp.
+
+DEL B - SPARMOTOR & KOMPOSITION (#15-#29):
+#15 TRK TYP (NOTE/TRIG/CLK/CVMOD) | #16 SCALE (7 skalor) | #17 DIR (FWD/REV/PING/RND)
+#18 CLK DIV (1/32..8x) | #19 LEN (1-128 steg) | #20 CHORD | #21 ARP | #22 TURING (0-100%)
+#23 AUTOLFO | #24 PTCH FLW (Folj T01-T04) | #25 MUTE | #26 SOLO | #27 GROOVE
+#28 ARP 0xy (FT2 25Hz Chiptune Arp) | #29 CV CURV (STEP/LIN/EXP/LOG) -> VCV: [ENGINE & TRACK].
+
+DEL C - STEG & TONREDIGERING (#30-#38):
+#30 OCT -/+ | #31 TRSP +1/-1 | #32 TIE === | #33 SLIDE | #34 GATE % (25-100%)
+#35 ACCENT (NORM/SOFT/ACC!/MUTE) | #36-#38 COPY/PASTE (Spar, Block Ctrl+K/L & Pattern).
+
+DEL D - EFFEKTER, RYTM & HOGERKLICKSMENY (#39-#51):
+#39 PROB | #40 RATCHET (1x-4x) | #41 COND (1:2, 1ST, FILL, PRE) | #42 CC MOD (0-127)
+#43 HUMANIZ | #44 GEN | #45 FILL / #46 P.FILL | #47 OCTVIZE | #48 REVERSE/INVERT/ROTATE
+#49 TRK GRV (Per-Track Swing) | #50 RR VOIC (Poly Round-Robin) | #51 ORD SCN & RHYTHM (Clave).
+VCV Hogerklicksmeny: External MIDI Out, CVMOD Polarity, Clock Mode (Master/Slave), Soft Thru, Theme, Save/Load .TRK3 & Import/Export .MID.
+
+6. 7 KREATIVA PATCHRECEPT ("STUDIO COOKBOOK")
+1. 303 Acid Bass: T01 NOTE + [SLIDE] + [ACCENT] + [T01 MOD] -> Filter Cutoff.
+2. Marinelli Rhythm Split: T01 spelar melodin; T02 i [CVMOD] + [RHYTHM] styr VCF/VCA!
+3. SID/Amiga Chiptune Lead: Aktivera [ARP 0xy] (037 Min) pa T01 till en enda VCO.
+4. Turing Generativ Slinga: Satt [TURING] 50-75% + [SCALE] Minor/Dorian for evig variation.
+5. Polyfonisk Round-Robin: Satt [RR VOIC] 3/4 pa T01 och koppla T01..T03 till 3 VCO:er.
+6. Live Breakdown: Tryck [SNAP] -> skruva med [REVERSE]/[OCTVIZE]/[FILL] -> tryck [RELOAD]!
+7. Behringer CM1A 14-bit CV: Satt CM1A Pitch Bend till +/-12 halvtone -> T02 CVMOD ger 16 384 stegs CV!
+
+7. FM-1 FLASHING, RASPBERRY PI KIOSK & FELSOKNING
+- FM-1 Firmware: Kor `python3 tools/fm1_install.py EuroTRK-FM1-v2.5.0.bin` (bryt ej strommen!).
+- Raspberry Pi Kiosk: Starta med `./EuroTRK-Linux-v2.5.0 --fullscreen --embedded` (se `linux/install_pi_kiosk.sh`).
+- Felsokning: Tyst mellan FM-1 och CM1A? Du behover en USB MIDI Host (CME/Kenton/DoreMIDI/Pi)!
+- Verifiering: Kontrollera alla filer med `sha256sum -c SHA256SUMS.txt`.
+================================================================================
